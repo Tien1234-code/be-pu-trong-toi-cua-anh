@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gửi Em Bé Đáng Yêu <3</title>
+    <style>
+        body {
+            margin: 0;
+            padding: 0;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #ffe5ec, #ffc2d1);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            text-align: center;
+        }
+
+        .container {
+            background-color: rgba(255, 255, 255, 0.85);
+            padding: 40px;
+            border-radius: 20px;
+            box-shadow: 0 10px 30px rgba(228, 130, 153, 0.3);
+            max-width: 400px;
+            width: 90%;
+            backdrop-filter: blur(5px);
+            z-index: 10;
+            transition: all 0.5s ease;
+        }
+
+        h1 {
+            color: #ff4d6d;
+            font-size: 26px;
+            margin-bottom: 20px;
+            line-height: 1.4;
+        }
+
+        .icon-heart {
+            font-size: 50px;
+            color: #ff4d6d;
+            animation: beat 0.8s infinite alternate;
+            margin-bottom: 20px;
+        }
+
+        @keyframes beat {
+            to { transform: scale(1.15); }
+        }
+
+        .btn-group {
+            display: flex;
+            justify-content: center;
+            gap: 20px;
+            margin-top: 30px;
+        }
+
+        button {
+            padding: 12px 30px;
+            font-size: 18px;
+            font-weight: bold;
+            border: none;
+            border-radius: 25px;
+            cursor: pointer;
+            transition: transform 0.2s, background-color 0.2s;
+        }
+
+        .btn-yes {
+            background-color: #ff4d6d;
+            color: white;
+            z-index: 100;
+        }
+
+        .btn-yes:hover {
+            background-color: #ff758f;
+            transform: scale(1.05);
+        }
+
+        .btn-no {
+            background-color: #a3b18a;
+            color: white;
+            position: relative;
+            z-index: 99;
+            /* Giúp nút di chuyển mượt mà hơn */
+            transition: left 0.1s linear, top 0.1s linear; 
+        }
+
+        .heart {
+            position: absolute;
+            color: #ff85a1;
+            font-size: 20px;
+            pointer-events: none;
+            animation: fly 3s linear infinite;
+            opacity: 0;
+        }
+
+        @keyframes fly {
+            0% {
+                transform: translateY(100vh) scale(0);
+                opacity: 1;
+            }
+            100% {
+                transform: translateY(-10vh) scale(1.5);
+                opacity: 0;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container" id="card">
+        <div class="icon-heart">❤️</div>
+        <h1 id="question">Bé pu trong tối của anh đã đi làm về chữa? 🥰</h1>
+        <div class="btn-group" id="buttons">
+            <button class="btn-yes" onclick="answeredYes()">Về rồi ạ</button>
+            <button class="btn-no" id="noBtn" onmouseover="startMoving()" onclick="startMoving()">Chưa về</button>
+        </div>
+    </div>
+
+    <script>
+        let isMoving = false;
+
+        // Hàm kích hoạt trạng thái bay liên tục không ngừng nghỉ
+        function startMoving() {
+            const noBtn = document.getElementById('noBtn');
+            noBtn.style.position = 'fixed'; // Chuyển sang fixed để bay toàn màn hình
+
+            // Nếu chưa chạy hiệu ứng thì mới bắt đầu chạy (tránh bị lặp vô hạn)
+            if (!isMoving) {
+                isMoving = true;
+                
+                // Cứ mỗi 0.4 giây (400ms) nút sẽ tự nhảy sang vị trí mới ngẫu nhiên cực nhanh
+                setInterval(() => {
+                    const x = Math.random() * (window.innerWidth - noBtn.offsetWidth - 40);
+                    const y = Math.random() * (window.innerHeight - noBtn.offsetHeight - 40);
+                    
+                    noBtn.style.left = x + 'px';
+                    noBtn.style.top = y + 'px';
+                }, 400); 
+            }
+        }
+
+        function answeredYes() {
+            document.getElementById('question').innerHTML = "Bé đi làm về mệt honggg zợ? <br>Thương thươngggg! Đợi xíu anh qua ôm một cái nhaaa! a ă ớơơơơơ 🥰😘";
+            document.getElementById('buttons').style.display = 'none';
+            setInterval(createHeart, 150);
+        }
+
+        function createHeart() {
+            const heart = document.createElement('div');
+            heart.classList.add('heart');
+            heart.innerHTML = '❤️';
+            heart.style.left = Math.random() * 100 + 'vw';
+            heart.style.animationDuration = (Math.random() * 2 + 2) + 's';
+            document.body.appendChild(heart);
+            setTimeout(() => { heart.remove(); }, 4000);
+        }
+    </script>
+</body>
+</html>
